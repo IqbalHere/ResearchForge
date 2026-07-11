@@ -1,40 +1,129 @@
-# ResearchForge
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6C63FF,50:A855F7,100:EC4899&height=220&section=header&text=ResearchForge&fontSize=50&fontColor=FFFFFF&fontAlignY=35&desc=Template-driven%20research%20report%20automation&descSize=20&descAlignY=55&animation=fadeIn" width="100%" />
+</div>
 
-ResearchForge turns a DOCX or PDF template plus a short project brief into a formatted research report (DOCX), a slide summary (PPTX), and a ZIP export containing generated artifacts and a plain-text synopsis.
+<div align="center">
 
-Why this project exists
-- Automate formatting and assembly of research reports from templates
-- Combine retrieved public research with user briefs to produce evidence-backed sections
-- Keep the app usable without an LLM key; optionally enable LLM-assisted drafting via environment variables
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-required-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![License](https://img.shields.io/badge/License-Unspecified-lightgrey?style=for-the-badge)
 
-Key features
-- FastAPI backend with background job processing, upload validation, section drafting, DOCX generation, PPTX summary, and ZIP export
-- Next.js frontend for template upload, project inputs, live job status polling, previewing sources and sections, and downloads
-- External research via Crossref, Semantic Scholar, and OpenAlex (no embedded API keys)
+</div>
 
-Repository layout
+<p align="center"><strong>ResearchForge transforms DOCX/PDF templates and project briefs into structured, evidence-backed research deliverables.</strong></p>
 
-- `backend/` — FastAPI application, business logic, services, and tests
-	- `app/` — backend package: `main.py`, `pipeline.py`, `store.py`, agents, services
-	- `requirements.txt` — Python dependencies
-	- `pytest.ini` — test configuration
-- `frontend/` — Next.js React application and UI components
-- `deep-research-report.md` — example or notes document
+<p align="center">
+🚀 <a href="#-quick-start">Quick Start</a> •
+📖 <a href="#-architecture">Docs</a> •
+🔧 <a href="#-configuration">Config</a> •
+🤝 <a href="#-contributing">Contributing</a>
+</p>
 
-Quick start (development)
+## ✨ Features
 
-1) Backend (Windows PowerShell)
+<table>
+  <tr>
+    <td>🧠</td>
+    <td><strong>Automated Research Drafting</strong><br/>Builds sections from user briefs plus public research sources.</td>
+  </tr>
+  <tr>
+    <td>📄</td>
+    <td><strong>Template-Aware Document Generation</strong><br/>Produces formatted DOCX output while preserving template structure where possible.</td>
+  </tr>
+  <tr>
+    <td>📊</td>
+    <td><strong>Slide + Archive Outputs</strong><br/>Creates PPTX summaries and ZIP exports with generated artifacts and synopsis text.</td>
+  </tr>
+  <tr>
+    <td>⚙️</td>
+    <td><strong>Async Backend + Live Frontend Flow</strong><br/>Runs background jobs with status polling, previews, and downloadable outputs.</td>
+  </tr>
+  <tr>
+    <td>🔌</td>
+    <td><strong>LLM-Optional Mode</strong><br/>Works without an LLM key, with optional environment-based LLM drafting support.</td>
+  </tr>
+</table>
+
+## 🏗️ Architecture
+
+```mermaid
+graph LR
+    A[👤 User Input] --> B[🖥️ Next.js Frontend]
+    B --> C[🚀 FastAPI API]
+    C --> D[🧪 Background Pipeline]
+    D --> E[🌐 Research Sources]
+    D --> F[📦 Output Builder]
+    F --> G[📄 DOCX + 📊 PPTX + 🗜️ ZIP]
+
+    style A fill:#6C63FF,stroke:#333,color:#fff
+    style B fill:#A855F7,stroke:#333,color:#fff
+    style C fill:#F59E0B,stroke:#333,color:#fff
+    style D fill:#10B981,stroke:#333,color:#fff
+    style E fill:#EF4444,stroke:#333,color:#fff
+    style F fill:#6C63FF,stroke:#333,color:#fff
+    style G fill:#A855F7,stroke:#333,color:#fff
+```
+
+## 📦 Prerequisites
+
+| Requirement | Badge |
+|---|---|
+| Python | ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white) |
+| Node.js | ![Node.js](https://img.shields.io/badge/Node.js-required-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) |
+| npm | ![npm](https://img.shields.io/badge/npm-required-CB3837?style=for-the-badge&logo=npm&logoColor=white) |
+
+## 🚀 Quick Start
+
+### 1️⃣ Clone
+```bash
+git clone https://github.com/IqbalHere/ResearchForge.git
+cd ResearchForge
+```
+
+### 2️⃣ Backend setup
+<details>
+<summary>macOS / Linux</summary>
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+</details>
+
+<details>
+<summary>Windows (PowerShell)</summary>
 
 ```powershell
 cd backend
 python -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy .env.example .env
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
+</details>
 
-2) Frontend
+### 3️⃣ Frontend setup
+<details>
+<summary>macOS / Linux</summary>
+
+```bash
+cd frontend
+npm install
+cp .env.local.example .env.local
+npm run dev
+```
+</details>
+
+<details>
+<summary>Windows (PowerShell)</summary>
 
 ```powershell
 cd frontend
@@ -42,60 +131,97 @@ npm install
 copy .env.local.example .env.local
 npm run dev
 ```
+</details>
 
-Open the UI at: http://localhost:3000
+### 4️⃣ Open the app
+Visit: http://localhost:3000
 
-Optional: enable LLM-backed drafting
+> [!TIP]
+> Keep backend and frontend running in separate terminals for live development.
 
-Edit `backend/.env` and set your provider key and model (example for OpenAI):
+## 🔧 Configuration
 
-```env
-OPENAI_API_KEY=sk-...
-OPENAI_MODEL=gpt-4.1-mini
-```
+| Variable | Required | Description |
+|---|---|---|
+| `OPENAI_API_KEY` | ❌ | Enables optional OpenAI-backed drafting when set. |
+| `OPENAI_MODEL` | ❌ | Selects the model used for optional LLM drafting. |
 
-Verification / tests
+> [!NOTE]
+> If LLM settings are not provided, ResearchForge still runs using non-LLM processing paths.
 
-Run backend tests (recommended inside the virtual environment):
+## 🛡️ Error Handling
 
-```powershell
+| Scenario | Behavior |
+|---|---|
+| 🌐 External research source unavailable | Falls back to user brief content and marks missing references clearly. |
+| 📄 PDF outline extraction fails | Continues with clean DOCX layout conversion path where possible. |
+| 🔐 No LLM key configured | Continues operation without LLM-assisted drafting. |
+
+## 🧰 Development
+
+### Dev commands
+```bash
+# Backend tests
 cd backend
-.\\.venv\\Scripts\\Activate.ps1
-pip install -r requirements.txt
 pytest -q
-```
 
-Build the frontend to verify production build:
-
-```powershell
+# Frontend production build check
 cd frontend
-npm install
 npm run build
 ```
 
-Developer notes
-- DOCX templates are used as base documents so headers, footers, margins, and styles are preserved as much as `python-docx` allows.
-- PDF templates are parsed to extract an outline when possible, then converted to DOCX using a clean report layout.
-- When external research sources are unreachable, the system falls back to the user's brief and marks missing references clearly.
+### Project structure
+```text
+📦 ResearchForge
+├── 📁 backend
+│   ├── 📁 app
+│   │   ├── 📄 main.py
+│   │   ├── 📄 pipeline.py
+│   │   └── 📄 store.py
+│   ├── 📄 requirements.txt
+│   └── ⚙️ pytest.ini
+├── 📁 frontend
+│   └── 📁 app
+│       └── 📄 page.tsx
+└── 📄 deep-research-report.md
+```
 
-Contributing
+> [!IMPORTANT]
+> This repository snapshot currently only includes `README.md`; the structure above reflects the documented project layout.
 
-Contributions are welcome. Suggested workflow:
+## 🛠️ Tech Stack
 
-1. Fork the repository and create a feature branch
-2. Add tests for new behavior (backend tests under `tests/`)
-3. Open a pull request with a clear description of the change
+<div align="center">
 
-Useful links
-- Backend entry: `backend/app/main.py`
-- Pipeline and orchestration: `backend/app/pipeline.py`
-- Services: `backend/app/services/`
-- Frontend entry: `frontend/app/page.tsx`
+| Technology | Role |
+|---|---|
+| <img src="https://img.shields.io/badge/FastAPI-Backend%20API-009688?style=for-the-badge&logo=fastapi&logoColor=white" height="28" /> | Async backend, job orchestration, document pipeline |
+| <img src="https://img.shields.io/badge/Next.js-Frontend-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" height="28" /> | UI, uploads, polling, preview, downloads |
+| <img src="https://img.shields.io/badge/React-UI%20Components-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" height="28" /> | Frontend component rendering |
+| <img src="https://img.shields.io/badge/Crossref%20%7C%20Semantic%20Scholar%20%7C%20OpenAlex-Research%20Sources-7C3AED?style=for-the-badge" height="28" /> | Public research retrieval |
 
-License
+</div>
 
-Add a license file (e.g., `LICENSE`) to indicate how this project may be used. If you want, I can add an MIT license file for you.
+## 🤝 Contributing
 
-Need me to push this repo to GitHub?
-- I can commit these changes locally now and help push to a new GitHub repo if you provide the remote URL or let me create a repo for you. Tell me how you'd like to proceed.
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Push your branch.
+5. Open a pull request.
 
+## License
+
+License is currently unspecified. Add a [`LICENSE`](./LICENSE) file to define usage terms.
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6C63FF,50:A855F7,100:EC4899&height=120&section=footer" width="100%" />
+
+Built with ❤️ by [Iqbal](https://github.com/IqbalHere)
+
+[![GitHub stars](https://img.shields.io/github/stars/IqbalHere/ResearchForge?style=social)](https://github.com/IqbalHere/ResearchForge/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/IqbalHere/ResearchForge?style=social)](https://github.com/IqbalHere/ResearchForge/network/members)
+[![GitHub issues](https://img.shields.io/github/issues/IqbalHere/ResearchForge?style=social)](https://github.com/IqbalHere/ResearchForge/issues)
+
+⭐ Star this repo if you found it useful! ⭐
+</div>
